@@ -1,3 +1,3 @@
-from .db import engine, get_session, init_db
+from .db import engine, get_session
 
-__all__ = ["engine", "get_session", "init_db"]
+__all__ = ["engine", "get_session"]

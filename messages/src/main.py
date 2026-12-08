@@ -1,20 +1,12 @@
-from contextlib import asynccontextmanager
-
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from messages.db import engine, init_db
+from messages.db import engine
 from messages.main import router as messages_router
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    init_db()
-    yield
-
-
-app = FastAPI(title="Signal Desk Message Service", lifespan=lifespan)
+app = FastAPI(title="Signal Desk Message Service")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:4200", "http://127.0.0.1:4200"],
