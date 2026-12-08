@@ -65,7 +65,7 @@ Browser -> Angular -> HTTP/REST -> FastAPI -> PostgreSQL
   - `GET /health` - Health check
 - PostgreSQL database persistence
 - CORS middleware for web interface communication
-- Automatic table creation on startup
+- Alembic migrations for schema management
 
 Later milestones can add asynchronous messaging and streaming after the REST path is understood.
 

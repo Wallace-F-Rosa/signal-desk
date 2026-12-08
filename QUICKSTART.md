@@ -18,7 +18,8 @@ createdb signal_desk
 ```bash
 cd messages
 uv sync
-uv run fastapi run src/messages/main.py --host 0.0.0.0 --port 8000
+uv run alembic upgrade head
+uv run fastapi run src/main.py --host 0.0.0.0 --port 8000
 ```
 
 ✅ API available at: http://localhost:8000/docs
@@ -82,7 +83,7 @@ docker compose down
 - ✅ PostgreSQL persistence
 - ✅ CORS support
 - ✅ Health check endpoint
-- ✅ Automatic database setup
+- ✅ Alembic migrations for schema setup
 - ✅ Error handling and validation
 
 ### Infrastructure

@@ -44,10 +44,15 @@ psql -U postgres -d signal_desk -c "SELECT 1;"
 ```bash
 cd messages
 
-# Install dependencies and run the service
+# Install dependencies, apply schema migrations, then run the service
 uv sync
-uv run fastapi run src/messages/main.py --host 0.0.0.0 --port 8000
+uv run alembic upgrade head
+uv run fastapi run src/main.py --host 0.0.0.0 --port 8000
 ```
+
+Schema is managed by Alembic (`messages/migrations/`). See
+[docs/database.md](docs/database.md) for table layout, indexes, transactions,
+and backup/restore.
 
 **Expected output:**
 ```
@@ -102,7 +107,8 @@ Visit http://localhost:4200 in your browser.
 **Problem:** The web interface can't connect to the API
 **Solution:** 
 - Ensure the message service is running on port 8000
-- Check that CORS is configured correctly in `messages/main.py`
+- Check that CORS is configured correctly in `messages/src/main.py`
+- See [docs/troubleshooting-evidence.md](docs/troubleshooting-evidence.md) for symptom → evidence examples
 
 ### "Database connection error"
 
